@@ -228,28 +228,21 @@ app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/health", (_req, res) => {
+app.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
     message: "API is running",
   });
 });
+const PORT = 8800;
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
 
 export default app;
 ```
 
-`src/server.ts` -
 
-```ts
-import "dotenv/config";
-import app from "./app.js";
-
-const PORT = Number(process.env.PORT) || 4000;
-
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
-```
 
 Run လုပ်ရန် -
 
