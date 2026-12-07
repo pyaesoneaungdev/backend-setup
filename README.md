@@ -228,18 +228,17 @@ app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/health", (req, res) => {
+app.get("/", (req, res) => {
   res.status(200).json({
-    success: true,
-    message: "API is running",
+    message: "Server API is running...",
   });
 });
-const PORT = 8800;
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
 
-export default app;
+const PORT = 8800;
+
+app.listen(PORT, () => {
+  console.log(`Social API is running at http://localhost:${PORT}`);
+});
 ```
 
 
