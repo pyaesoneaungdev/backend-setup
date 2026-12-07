@@ -41,40 +41,15 @@ npx tsc --init
 ```json
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "rootDir": "./src",
-    "outDir": "./dist",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2023",
     "strict": true,
     "esModuleInterop": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "types": ["node"]
-  },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "tests"]
+    "ignoreDeprecations": "6.0"
+  }
 }
 ```
-
-`package.json` ရဲ့ `scripts` ထဲမှာ ထည့်ပါ။
-
-```json
-{
-  "dev": "tsx watch src/server.ts",
-  "build": "tsc",
-  "start": "node dist/server.js",
-  "typecheck": "tsc --noEmit",
-  "test": "vitest",
-  "test:run": "vitest run",
-  "prisma:generate": "prisma generate",
-  "prisma:migrate": "prisma migrate dev",
-  "prisma:deploy": "prisma migrate deploy",
-  "prisma:studio": "prisma studio"
-}
-```
-
-ရှိပြီးသား scripts တွေကို မဖျက်ဘဲ ပေါင်းထည့်ပါ။
 
 ## 5. Prisma 7 Initialize လုပ်ခြင်း
 
@@ -220,22 +195,19 @@ npx prisma generate
 
 ## 7. Prisma Client ချိတ်ဆက်ခြင်း
 
-`src/config/database.ts` ဖိုင်ဖန်တီးပါ။
+`lib/prisma.ts` ဖိုင်ဖန်တီးပါ။
 
 ```ts
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../../generated/prisma/client.js";
+import { PrismaClient } from "../generated/prisma/client";
 
-const connectionString = process.env.DATABASE_URL;
-
-if (!connectionString) {
-  throw new Error("DATABASE_URL is not defined");
-}
+const connectionString = `${process.env.DATABASE_URL}`;
 
 const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
 
-export const prisma = new PrismaClient({ adapter });
+export { prisma };
 ```
 
 ## 8. Express Server
